@@ -1,0 +1,33 @@
+{
+  "guide": {
+    "welcome": [
+      "嗨，我是黄春！想先认识一下苏雅，还是让我带你逛逛她的作品？",
+      "Hi, I’m Huangchun! Would you like to meet Suya or take a tour of her work with me?"
+    ],
+    "about": [
+      "苏雅做过科研和用户研究，现在把 AI 和产品设计结合在一起。她喜欢先听听大家在实际使用中遇到了什么麻烦，再和团队一起琢磨，哪些地方用上 AI 真的能帮到人。",
+      "Suya brings her background in science and user research to AI product design. She likes to hear what people find tricky in their day-to-day work, then figure out with her team where AI could genuinely help."
+    ],
+    "design": [
+      "做设计时，苏雅会留意人们在哪一步停下来、回头看，或是向别人求助。这些细节帮她判断，下一版原型该先改哪里。",
+      "Suya watches for the moments when people pause, double back or ask for help. Those moments help her decide what to change in the next prototype."
+    ],
+    "science": [
+      "遇到有意思的现象，苏雅会先想出几种可能的解释，再设计实验去区分它们。分析数据时，她尤其在意那些和预期不符的结果。",
+      "When something catches her eye, Suya considers several explanations and designs an experiment to tell them apart. She pays close attention to unexpected results."
+    ],
+    "painting": [
+      "苏雅喜欢把朋友间的对话画成漫画。为了让笑点恰好落在翻页的那一刻，她会反复调整人物的表情和画面的留白。",
+      "Suya turns conversations with friends into comics. She adjusts expressions and blank space so the joke lands just as the reader turns the page."
+    ]
+  },
+  "years": {
+    "tomorrow-together": "2026",
+    "digital-journal": "2026",
+    "nestopia": "2024",
+    "join-me": "2024",
+    "cyber-kungfu": "2024",
+    "strike-to-end": "2024",
+    "megastrike": "2024"
+  }
+}

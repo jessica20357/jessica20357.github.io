@@ -3777,6 +3777,7 @@ const guideStories={
  painting:['苏雅喜欢把朋友间的对话画成漫画。为了让笑点恰好落在翻页的那一刻，她会反复调整人物的表情和画面的留白。','Suya turns conversations with friends into comics. She adjusts expressions and blank space so the joke lands just as the reader turns the page.']
 };
 function bookCopy(id){
+ if(data?.guide?.[id])return data.guide[id][language==='zh'?0:1];
  const section=biography(({design:'Design',science:'Science',painting:'Art'})[id]);
  const copy=section.map(runs=>runs.map(r=>r.value).join('')).join('\n\n');
  if(copy&&!/我|\b(I|my|me|mine|myself)\b/i.test(copy))return language==='zh'?copy.replaceAll('吴苏雅','苏雅'):copy;
@@ -4307,7 +4308,7 @@ function attachChat(guide,toggle,list,open,move){
     if(user)el.className='visitor';
     log.append(el);log.scrollTop=log.scrollHeight;return el;
   }
-  const welcome=()=>label('嗨，我是黄春！想先认识一下苏雅，还是让我带你逛逛她的作品？','Hi, I’m Huangchun! Would you like to meet Suya or take a tour of her work with me?');
+  const welcome=()=>data?.guide?.welcome?.[language==='zh'?0:1]||label('嗨，我是黄春！想先认识一下苏雅，还是让我带你逛逛她的作品？','Hi, I’m Huangchun! Would you like to meet Suya or take a tour of her work with me?');
   const asksAboutGuide=q=>/你是谁|你叫什么|介绍一下你自己|介绍你自己|你是黄春|黄春是谁|who are you|introduce yourself|who is huangchun/i.test(q);
   function local(q){
     if(asksAboutGuide(q))return [welcome()];
@@ -4318,7 +4319,7 @@ function attachChat(guide,toggle,list,open,move){
     if(/手账|日记|journal/.test(s))return [loc(journal.summary),'project/'+journal.id];
     if(/拍照|booth/.test(s))return [loc(photoBooth.summary),'project/'+photoBooth.id];
     if(/项目|作品|推荐|project|work|start/.test(s))return [label('喜欢动手体验的话，先试试 Photo Booth，拉开帘子就能拍四格照。也可以看看 Nestopia，了解苏雅如何为幼鸟设计避雨的巢。','Try Photo Booth for a hands-on interaction, or explore Nestopia to see how Suya designed a shelter for young birds.'),'projects'];
-    if(/介绍|经历|谁|苏雅|suya|about|who|background/.test(s))return [label('苏雅做过科研和用户研究，现在把 AI 和产品设计结合在一起。她喜欢先听听大家在实际使用中遇到了什么麻烦，再和团队一起琢磨，哪些地方用上 AI 真的能帮到人。','Suya brings her background in science and user research to AI product design. She likes to hear what people find tricky in their day-to-day work, then figure out with her team where AI could genuinely help.'),'about'];
+    if(/介绍|经历|谁|苏雅|suya|about|who|background/.test(s))return [data?.guide?.about?.[language==='zh'?0:1]||label('苏雅做过科研和用户研究，现在把 AI 和产品设计结合在一起。她喜欢先听听大家在实际使用中遇到了什么麻烦，再和团队一起琢磨，哪些地方用上 AI 真的能帮到人。','Suya brings her background in science and user research to AI product design. She likes to hear what people find tricky in their day-to-day work, then figure out with her team where AI could genuinely help.'),'about'];
     return [label('这个我还不太清楚。你也可以问我「有哪些项目？」或「如何联系苏雅？」','I’m not sure about that one. Try asking about projects or how to contact Suya.'),'about'];
   }
   async function ask(q){
@@ -4593,7 +4594,16 @@ function createGuide(){
 }
 const syncGuide=location.pathname.startsWith('/demo/')?null:createGuide();
 
-function render(){document.querySelector('stone-hill')?.remove();syncGuide();if(preview.open)preview.close();disposeAlbum?.();disposeAlbum=null;if(window.activeBook){window.activeBook.destroy();window.activeBook=null}const epoch=++renderEpoch;document.documentElement.lang=language==='zh'?'zh-CN':'en';$('#language').textContent=language==='zh'?'EN':'中';$('#language').setAttribute('aria-label',language==='zh'?'Switch to English':'切换到中文');$('#theme').setAttribute('aria-label',language==='zh'?'外观模式':'Appearance');[...$('#theme').options].forEach(o=>o.textContent=w()[o.value]);applyTheme();if(!data){$('#main').innerHTML='<p class="loading">'+w().loading+'</p>';return}const route=location.hash.slice(1)||'/';showThanks();if(route.startsWith('/project/')){detail(decodeURIComponent(route.slice(9)),epoch);return}$('#main').innerHTML=route==='/about'?about():route==='/projects'?projects():route==='/art'?artIndex():home();mountArtIndex();if($('.profile-spread')){const hill=document.createElement('stone-hill');hill.lang=language;document.body.insertBefore(hill,document.querySelector('.shell').nextSibling)}attachBook();disposeAlbum=mountAlbum();revealOnScroll()}window.addEventListener('hashchange',()=>{render();window.scrollTo({top:0,behavior:'instant'})});async function load(){try{data={mode:'static',items:[photoBooth,journal,...studies],experiences:[],profile:null};render()}catch{$('#main').innerHTML='<div class="section error-notice">'+w().error+' <button class="text-link" id="retry">'+w().retry+'</button></div>';$('#retry').onclick=load}}if(['digital-journal','tomorrow-together','nestopia','join-me'].includes(new URLSearchParams(location.search).get('demo')))showDemo();else{render();load();}
+function render(){document.querySelector('stone-hill')?.remove();syncGuide();if(preview.open)preview.close();disposeAlbum?.();disposeAlbum=null;if(window.activeBook){window.activeBook.destroy();window.activeBook=null}const epoch=++renderEpoch;document.documentElement.lang=language==='zh'?'zh-CN':'en';$('#language').textContent=language==='zh'?'EN':'中';$('#language').setAttribute('aria-label',language==='zh'?'Switch to English':'切换到中文');$('#theme').setAttribute('aria-label',language==='zh'?'外观模式':'Appearance');[...$('#theme').options].forEach(o=>o.textContent=w()[o.value]);applyTheme();if(!data){$('#main').innerHTML='<p class="loading">'+w().loading+'</p>';return}const route=location.hash.slice(1)||'/';showThanks();if(route.startsWith('/project/')){detail(decodeURIComponent(route.slice(9)),epoch);return}$('#main').innerHTML=route==='/about'?about():route==='/projects'?projects():route==='/art'?artIndex():home();mountArtIndex();if($('.profile-spread')){const hill=document.createElement('stone-hill');hill.lang=language;document.body.insertBefore(hill,document.querySelector('.shell').nextSibling)}attachBook();disposeAlbum=mountAlbum();revealOnScroll()}window.addEventListener('hashchange',()=>{render();window.scrollTo({top:0,behavior:'instant'})});async function load(){try{data={mode:'static',items:[photoBooth,journal,...studies],experiences:[],profile:null};
+try{
+ const res=await fetch('/guide.json',{cache:'no-cache',signal:AbortSignal.timeout(3500)});
+ if(res.ok){
+  const {guide,years}=await res.json();
+  data.guide=guide;
+  for(const p of data.items)if(/^[0-9]{4}$/.test(years[p.id]))p.year=years[p.id];
+ }
+}catch{}
+render()}catch{$('#main').innerHTML='<div class="section error-notice">'+w().error+' <button class="text-link" id="retry">'+w().retry+'</button></div>';$('#retry').onclick=load}}if(['digital-journal','tomorrow-together','nestopia','join-me'].includes(new URLSearchParams(location.search).get('demo')))showDemo();else{render();load();}
 
 // Only replace a visible mouse pointer. Touch, pen and forced colors stay native.
 (()=>{
