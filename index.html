@@ -4308,7 +4308,7 @@ function attachChat(guide,toggle,list,open,move){
     if(/手账|日记|journal/.test(s))return [loc(journal.summary),'project/'+journal.id];
     if(/拍照|booth/.test(s))return [loc(photoBooth.summary),'project/'+photoBooth.id];
     if(/项目|作品|推荐|project|work|start/.test(s))return [label('喜欢动手体验的话，先试试 Photo Booth，拉开帘子就能拍四格照。也可以看看 Nestopia，了解 Suya 如何为幼鸟设计避雨的巢。','Try Photo Booth for a hands-on interaction, or explore Nestopia to see how Suya designed a shelter for young birds.'),'projects'];
-    if(/介绍|经历|谁|suya|about|who|background/.test(s))return [loc(data?.profile?.intro)||label('吴苏雅出生于江苏丹阳，目前在新加坡国立大学读 AI for Science 硕士。她研究过水流和手指运动，也做交互设计、画日常漫画。','Suya Wu is from Danyang, Jiangsu. She studies AI for Science at NUS, researches water flow and human movement, designs interactions and draws comics.'),'about'];
+    if(/介绍|经历|谁|suya|about|who|background/.test(s))return [label('吴苏雅的背景横跨 AI 技术与产品设计，做过科研、用户研究和智能交互设计。她擅长从业务场景中找出用户真正的需求，和不同团队一起评估技术可行性与产品价值，把 AI 想法做成能解决实际问题的产品。','Suya Wu works at the intersection of AI and product design. Her experience spans scientific research, user research and interaction design. She works across teams to understand what users need, weigh technical feasibility against product value and build AI tools that solve practical problems.'),'about'];
     return [label('站内资料里没找到这个答案。可以试试问「有哪些项目？」或「如何联系 Suya？」','I couldn’t find that on the site. Try asking about projects or how to contact Suya.'),'about'];
   }
   async function ask(q){
