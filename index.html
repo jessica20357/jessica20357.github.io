@@ -3771,9 +3771,16 @@ function bioParagraph(runs){
   return '<a href="'+esc(link.origin===location.origin&&link.hash.startsWith('#/')?link.hash:href)+'">'+s+'</a>';
  }).join('');
 }
+const guideStories={
+ design:['做设计时，吴苏雅会留意人们在哪一步停下来、回头看，或是向别人求助。这些细节帮她判断，下一版原型该先改哪里。','Suya watches for the moments when people pause, double back or ask for help. Those moments help her decide what to change in the next prototype.'],
+ science:['遇到有意思的现象，吴苏雅会先想出几种可能的解释，再设计实验去区分它们。分析数据时，她尤其在意那些和预期不符的结果。','When something catches her eye, Suya considers several explanations and designs an experiment to tell them apart. She pays close attention to unexpected results.'],
+ painting:['吴苏雅喜欢把朋友间的对话画成漫画。为了让笑点恰好落在翻页的那一刻，她会反复调整人物的表情和画面的留白。','Suya turns conversations with friends into comics. She adjusts expressions and blank space so the joke lands just as the reader turns the page.']
+};
 function bookCopy(id){
  const section=biography(({design:'Design',science:'Science',painting:'Art'})[id]);
- return section.map(runs=>runs.map(r=>r.value).join('')).join('\n\n')||interests[id]?.[language]?.[1]||'';
+ const copy=section.map(runs=>runs.map(r=>r.value).join('')).join('\n\n');
+ if(copy&&!/我|\b(I|my|me|mine|myself)\b/i.test(copy))return copy;
+ return guideStories[id]?.[language==='zh'?0:1]||'';
 }
 function narrateBook(){
   const page=PERSONAL_BOOK_PAGES[pageIndex];
@@ -4309,7 +4316,7 @@ function attachChat(guide,toggle,list,open,move){
     if(/拍照|booth/.test(s))return [loc(photoBooth.summary),'project/'+photoBooth.id];
     if(/项目|作品|推荐|project|work|start/.test(s))return [label('喜欢动手体验的话，先试试 Photo Booth，拉开帘子就能拍四格照。也可以看看 Nestopia，了解 Suya 如何为幼鸟设计避雨的巢。','Try Photo Booth for a hands-on interaction, or explore Nestopia to see how Suya designed a shelter for young birds.'),'projects'];
     if(/介绍|经历|谁|suya|about|who|background/.test(s))return [label('吴苏雅的背景横跨 AI 技术与产品设计，做过科研、用户研究和智能交互设计。她擅长从业务场景中找出用户真正的需求，和不同团队一起评估技术可行性与产品价值，把 AI 想法做成能解决实际问题的产品。','Suya Wu works at the intersection of AI and product design. Her experience spans scientific research, user research and interaction design. She works across teams to understand what users need, weigh technical feasibility against product value and build AI tools that solve practical problems.'),'about'];
-    return [label('站内资料里没找到这个答案。可以试试问「有哪些项目？」或「如何联系 Suya？」','I couldn’t find that on the site. Try asking about projects or how to contact Suya.'),'about'];
+    return [label('站内资料里没找到这个答案。可以试试问「有哪些项目？」或「如何联系 Suya？」','Huangchun couldn’t find that on the site. Try asking about projects or how to contact Suya.'),'about'];
   }
   async function ask(q){
     q=q.trim();if(!q||busy)return;
@@ -4318,6 +4325,7 @@ function attachChat(guide,toggle,list,open,move){
     message(q,true);input.value='';prompts.hidden=true;
     const reply=message(label('想一想…','Thinking…'));
     let text,route;
+    if(q===label('介绍一下 Suya','Who is Suya?'))[text,route]=local(q);
     try{
       
     }catch{if(current===version){available=false;status()}}
@@ -4379,7 +4387,7 @@ function attachChat(guide,toggle,list,open,move){
     greeting.textContent=story||welcome();
     refresh();
   };
-  const welcome=()=>label('嗨，我是黄春！想认识 Suya，还是想让我带你逛逛她的作品？','Hi, I’m Huangchun! Want to meet Suya or take a tour of her projects?');
+  const welcome=()=>label('黄春是这里的向导。想先认识吴苏雅，还是跟着黄春看看她的作品？','Huangchun is your guide. Want to meet Suya or explore her projects?');
   function sync(){
     story='';
     refresh();
