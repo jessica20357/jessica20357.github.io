@@ -3897,7 +3897,7 @@ const studies=[
   id,type:'Project',featured:true,name:{zh:title,en:title},
   summary:{zh,en},role:{zh:roleZh,en:roleEn},tags:[tag],position,
   studio:({'cyber-kungfu':'kung','strike-to-end':'strike','megastrike':'mega'})[id],
-  year:id==='megastrike'?'2024':''
+  year:'2024'
 }));
 function projectName(p){
   if(typeof p.name==='string')return p.name;
@@ -3915,7 +3915,7 @@ function openPreview(p){
   let page=0;
   const pages=p.pages||[];
   const btn=(key,label,icon)=>'<button type="button" data-action="'+key+'" aria-label="'+label+'">'+icon+'</button>';
-  preview.innerHTML='<header><div><small>'+esc((p.tags||[]).join(' / '))+'</small><h2 id="preview-title">'+esc(displayTitle(p))+'</h2></div>'+
+  preview.innerHTML='<header><div><small>'+esc([p.year,(p.tags||[]).join(' / ')].filter(Boolean).join(' · '))+'</small><h2 id="preview-title">'+esc(displayTitle(p))+'</h2></div>'+
     btn('expand','','')+btn('close',t('关闭预览','Close preview'),'×')+'</header>'+
     '<div class="preview-media">'+(pages.length?'<img>':(p.id===photoBooth.id||p.id===journal.id||p.id==="nestopia"||p.studio||p.id==="join-me")?'':cover(p))+'</div>'+
     (pages.length?'<nav>'+btn('prev',t('上一页','Previous page'),'‹')+'<output></output>'+btn('next',t('下一页','Next page'),'›')+btn('zoom','','')+'</nav>':'')+
@@ -4307,16 +4307,19 @@ function attachChat(guide,toggle,list,open,move){
     if(user)el.className='visitor';
     log.append(el);log.scrollTop=log.scrollHeight;return el;
   }
+  const welcome=()=>label('嗨，我是黄春！想先认识一下苏雅，还是让我带你逛逛她的作品？','Hi, I’m Huangchun! Would you like to meet Suya or take a tour of her work with me?');
+  const asksAboutGuide=q=>/你是谁|你叫什么|介绍一下你自己|介绍你自己|你是黄春|黄春是谁|who are you|introduce yourself|who is huangchun/i.test(q);
   function local(q){
+    if(asksAboutGuide(q))return [welcome()];
     const s=q.toLowerCase();
     const match=data?.items.find(p=>!p.id.startsWith('example-')&&[p.name.zh,p.name.en].some(n=>n&&s.includes(n.toLowerCase())));
     if(match)return [loc(match.summary),'project/'+encodeURIComponent(match.id)];
-    if(/联系|邮箱|contact|email|合作/.test(s))return [label('点一下黄春，选择「联系我」，就可以查看苏雅的联系方式。','Click Huangchun and choose Contact to find Suya’s contact details.')];
+    if(/联系|邮箱|contact|email|合作/.test(s))return [label('点一下我，再选「联系我」，就能找到苏雅的联系方式啦。','Click me and choose Contact to get in touch with Suya.')];
     if(/手账|日记|journal/.test(s))return [loc(journal.summary),'project/'+journal.id];
     if(/拍照|booth/.test(s))return [loc(photoBooth.summary),'project/'+photoBooth.id];
     if(/项目|作品|推荐|project|work|start/.test(s))return [label('喜欢动手体验的话，先试试 Photo Booth，拉开帘子就能拍四格照。也可以看看 Nestopia，了解苏雅如何为幼鸟设计避雨的巢。','Try Photo Booth for a hands-on interaction, or explore Nestopia to see how Suya designed a shelter for young birds.'),'projects'];
-    if(/介绍|经历|谁|苏雅|suya|about|who|background/.test(s))return [label('苏雅的背景横跨 AI 技术与产品设计，做过科研、用户研究和智能交互设计。她擅长从业务场景中找出用户真正的需求，和不同团队一起评估技术可行性与产品价值，把 AI 想法做成能解决实际问题的产品。','Suya works at the intersection of AI and product design. Her experience spans scientific research, user research and interaction design. She works across teams to understand what users need, weigh technical feasibility against product value and build AI tools that solve practical problems.'),'about'];
-    return [label('站内资料里没找到这个答案。可以试试问「有哪些项目？」或「如何联系苏雅？」','Huangchun couldn’t find that on the site. Try asking about projects or how to contact Suya.'),'about'];
+    if(/介绍|经历|谁|苏雅|suya|about|who|background/.test(s))return [label('苏雅做过科研和用户研究，现在把 AI 和产品设计结合在一起。她喜欢先听听大家在实际使用中遇到了什么麻烦，再和团队一起琢磨，哪些地方用上 AI 真的能帮到人。','Suya brings her background in science and user research to AI product design. She likes to hear what people find tricky in their day-to-day work, then figure out with her team where AI could genuinely help.'),'about'];
+    return [label('这个我还不太清楚。你也可以问我「有哪些项目？」或「如何联系苏雅？」','I’m not sure about that one. Try asking about projects or how to contact Suya.'),'about'];
   }
   async function ask(q){
     q=q.trim();if(!q||busy)return;
@@ -4325,7 +4328,7 @@ function attachChat(guide,toggle,list,open,move){
     message(q,true);input.value='';prompts.hidden=true;
     const reply=message(label('想一想…','Thinking…'));
     let text,route;
-    if(q===label('介绍一下苏雅','Who is Suya?'))[text,route]=local(q);
+    if(asksAboutGuide(q)||q===label('介绍一下苏雅','Who is Suya?'))[text,route]=local(q);
     try{
       
     }catch{if(current===version){available=false;status()}}
@@ -4388,7 +4391,7 @@ function attachChat(guide,toggle,list,open,move){
     greeting.textContent=story||welcome();
     refresh();
   };
-  const welcome=()=>label('黄春是这里的向导。想先认识苏雅，还是跟着黄春看看她的作品？','Huangchun is your guide. Want to meet Suya or explore her projects?');
+
   function sync(){
     story='';
     refresh();
