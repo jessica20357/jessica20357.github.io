@@ -3636,12 +3636,12 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('resize',()=>$('.name-photo')?.setAttribute('aria-expanded','false'));
 // One request per document. Reuse the result across language and route changes.
-const pageViews=Promise.resolve(null);
+const pageViews=Promise.resolve(41);
 function showCounter(){
   const counter=$('.view-score');
   pageViews.then(total=>{
     if(!counter?.isConnected||!Number.isSafeInteger(total))return;
-    const label=language==='zh'?'独立访客（按 IP） '+total:total+(total===1?' unique IP':' unique IPs');
+    const label=language==='zh'?'上次统计的独立访客（按 IP） '+total:'Last recorded unique IPs: '+total;
     counter.title=label;
     counter.setAttribute('aria-label',label);
     counter.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>'+
